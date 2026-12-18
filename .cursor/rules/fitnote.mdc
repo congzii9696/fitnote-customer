@@ -1,0 +1,5 @@
+---
+description: FITNOTE product constraints, architecture and verification
+alwaysApply: true
+---
+Read [CLAUDE.md](../../CLAUDE.md) and [product decisions](../../docs/product-decisions.md) before changes. Apply the same rules to Cursor work. Keep mandatory self-check and optional photos, free non-recommended item only, no invented body classification, no frontend credentials. Follow the verification checklist and report commands that could not run.

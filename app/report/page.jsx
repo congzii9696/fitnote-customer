@@ -1,0 +1,5 @@
+import Link from 'next/link';
+import {Button} from '@/components/ui/button';
+import {Card,CardContent} from '@/components/ui/card';
+export const metadata={title:'리포트 구성 안내'};
+export default function ReportPage(){return <div className="mx-auto max-w-3xl"><p className="eyebrow">REPORT CONTENTS PREVIEW</p><h1 className="page-title">리포트에는 이런 내용을 담을 거예요.</h1><p className="notice mb-6">제공 범위 안내입니다. 아직 개인화 유료 리포트나 결제 기능은 연결하지 않았어요.</p><Card><CardContent><ul className="divide-y divide-border">{[['내 체형 특징과 해석','응답 근거와 판단이 어려운 부분을 함께 설명해요.'],['옷을 고르는 구체적인 기준','핏·넥라인·기장·소재의 선택 이유를 보여줘요.'],['실제 상품과 추천 이유','운영자가 검토한 상품정보를 바탕으로 연결할 예정이에요.'],['비교 가상 피팅','사진을 제공한 경우 옷만 바꾼 비교 이미지를 목표로 해요. 품질과 비용을 먼저 검증해요.']].map(([title,text])=><li key={title} className="py-5"><h2 className="mb-2 text-lg font-semibold">{title}</h2><p className="text-sm text-muted-foreground">{text}</p></li>)}</ul></CardContent></Card><p className="my-6 text-sm">기존 가격안은 리포트 1회 9,900원, 코디 추천 총 3회입니다. 이용 기한·수정 범위·가상 피팅 횟수는 확정 후 결제 전에 안내할 예정이에요.</p><Button asChild variant="outline"><Link href="/results">내 무료 결과로</Link></Button></div>;}
