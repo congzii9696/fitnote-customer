@@ -21,8 +21,8 @@ async function completeCheck(page,goal='목선 노출을 줄이기',concrete=fal
  await page.getByRole('button',{name:'사진 없이 답변 확인하기',exact:true}).click();
  if(concrete){
   await page.getByRole('button',{name:/수정.*목 길이/}).click();
-  await expect(page.getByRole('radio',{name:'짧게 보여요',exact:true})).toBeChecked();
-  await page.getByRole('radio',{name:'길게 보여요',exact:true}).check();
+  await expect(page.getByRole('radio',{name:/^짧게 보여요/})).toBeChecked();
+  await page.getByRole('radio',{name:/^길게 보여요/}).check();
   await page.getByRole('button',{name:'답변 확인으로',exact:true}).click();
  }
  await page.getByRole('button',{name:'무료 결과 확인하기',exact:true}).click();
