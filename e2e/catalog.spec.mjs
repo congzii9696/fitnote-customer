@@ -41,16 +41,18 @@ test('required self-check to real-product card, with only a goal sent and paid r
  expect(errors).toEqual([]);
  await page.screenshot({path:info.outputPath('product-result.png'),fullPage:true});
 });
-test('open-neck goal cannot fabricate the 238 card when no justified negative example exists',async({page},info)=>{
+test('open-neck goal shows a real comparison card when no justified negative example exists',async({page},info)=>{
  await page.route('**/api/catalog/free-result',async route=>{
   expect(route.request().postDataJSON()).toEqual({goal:'neck-open'});
-  await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({...fixture(),status:'no_match',item:null})});
+  await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({...fixture(),status:'comparison',item:{...fixture().item,reason:'개인화된 비추천 근거는 아직 확인하지 못했어요.',basis:'현재 진열·판매 상태를 확인한 비교 참고 상품입니다.',neckline:null,fit:null,materials:null,measurements:{}}})});
  });
  await completeCheck(page,'목선이 시원해 보이기');
  await page.getByRole('button',{name:'내 목표로 실제 상품 확인하기',exact:true}).click();
- await expect(page.getByText(/억지로 비추천 상품을 정하지 않을게요/)).toBeVisible();
- await expect(page.getByRole('heading',{name:'연결 검증용 상품 238',exact:true})).toHaveCount(0);
- await page.screenshot({path:info.outputPath('no-match.png'),fullPage:true});
+ await expect(page.getByText('비교 참고 상품 · 비추천 판단 전',{exact:true})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'연결 검증용 상품 238',exact:true})).toBeVisible();
+ await expect(page.getByRole('link',{name:'상품 상세 보기',exact:true})).toHaveAttribute('href',fixture().item.url);
+ await expect(page.getByText('추천 상품 비공개',{exact:true})).toBeVisible();
+ await page.screenshot({path:info.outputPath('comparison-result.png'),fullPage:true});
 });
 test('lookup failure preserves answers and supports an explicit retry',async({page})=>{
  let count=0;
