@@ -21,6 +21,14 @@ test('unknown measurements remain null and no-match may never smuggle a recommen
  assert.throws(()=>publicResult({...result(),status:'no_match'}));
  assert.equal(publicResult({...result(),status:'no_match',item:null}).item,null);
 });
+test('comparison cards retain an actual product and require the same safe DTO as negative examples',()=>{
+ const raw={...result(),status:'comparison'};
+ raw.item.neckline=null;raw.item.fit=null;raw.item.materials=null;
+ raw.item.measurements={};
+ const clean=publicResult(raw);assert.equal(clean.item.number,'238');assert.equal(clean.item.measurements.length_cm,null);
+ assert.throws(()=>publicResult({...raw,item:null}));
+ raw.item.url='https://evil.test/product/detail.html?product_no=238';assert.throws(()=>publicResult(raw));
+});
 test('customer proxy sends only an enumerated goal to a fixed server, without credentials or body answers',async()=>{
  const calls=[];
  const response=await proxyFreeResult(request({goal:'neck-covered'},{Cookie:'private_cookie',Authorization:'Basic private_admin'}),async(url,options)=>{calls.push({url,options});return Response.json(result());});
