@@ -21,7 +21,7 @@ export function CatalogCaution({goal,example}){
   finally{pending.current=false;}
  }
  return <div>
-  <p className="mb-4 text-note">선택한 목표와 운영자가 확인한 상품 정보를 비교해요. 몸에 맞는 사이즈나 체형 적합성을 확정하는 결과는 아니에요.</p>
+  <p className="mb-4 text-note">선택한 목표에 따라 옷을 살펴보세요. 비추천 근거가 부족하면 비교 참고 상품을 보여드려요. 사이즈는 상품 실측과 함께 확인해주세요.</p>
   {status==='idle'&&<Button onClick={load}>내 목표로 실제 상품 확인하기</Button>}
   <div aria-live="polite" aria-atomic="true">
    {status==='loading'&&<p className="py-4 text-sm" role="status">현재 판매 상태와 확인된 상품 정보를 살펴보고 있어요.</p>}
