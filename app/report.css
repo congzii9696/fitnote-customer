@@ -22,7 +22,7 @@
  .report-cover-title{font-size:clamp(1.6rem,3vw,2.25rem);line-height:1.45;letter-spacing:-.05em;margin:.7rem 0 1.5rem}
  .report-cover-title em{font-style:normal;color:#dce7b7}
  .report-cover-sheet{display:grid;grid-template-columns:1fr 110px;align-items:center;gap:.5rem;background:#f6f5eb;color:var(--report-ink);border-radius:.75rem;padding:1.3rem;transform:rotate(-3deg);box-shadow:0 8px 15px #142b2526}
- .report-cover-sheet p{font-size:1.05rem;line-height:1.55;font-weight:600;margin:.65rem 0}
+ .report-cover-sheet p{font-size:1.05rem;line-height:1.55;font-weight:600;margin:.65rem 0;word-break:keep-all;overflow-wrap:normal;text-wrap:balance}
  .report-cover-sheet svg{width:100%;max-height:145px}
  .report-cover-sheet .eyebrow{font-size:.52rem}
  .report-cover-chips{display:flex;flex-wrap:wrap;gap:.3rem}
@@ -31,7 +31,7 @@
  .report-value-strip{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--border);margin:4rem 0;padding:1.4rem 0;text-align:center}
  .report-value-strip>div+div{border-left:1px solid var(--border)}
  .report-value-strip b{font-size:1.1rem;font-weight:600;letter-spacing:-.04em}
- .report-value-strip p{font-size:.73rem;color:var(--muted-foreground);margin:.25rem 0 0}
+ .report-value-strip p{font-size:.73rem;color:var(--muted-foreground);margin:.25rem 0 0;word-break:keep-all;overflow-wrap:normal}
  .report-section-heading{display:flex;justify-content:space-between;align-items:end;gap:1.5rem;margin-bottom:1.5rem}
  .report-section-heading h2,.report-chapters h2,.report-scope h2,.report-faq h2{font-size:clamp(1.5rem,3vw,2.15rem);font-weight:650;letter-spacing:-.05em;margin:.55rem 0 0;line-height:1.4}
  .report-comparison{border:1px solid var(--border);border-radius:1.2rem;background:#fff;padding:2rem;margin:3rem 0}
