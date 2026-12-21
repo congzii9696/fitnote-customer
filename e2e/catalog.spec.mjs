@@ -55,6 +55,12 @@ test('required self-check to real-product card, with only a goal sent and paid r
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
  expect(errors).toEqual([]);
  await page.screenshot({path:info.outputPath('product-result.png'),fullPage:true});
+ await page.getByRole('link',{name:/^내 리포트 미리보기/}).click();
+ await expect(page).toHaveURL(/\/report$/);
+ await expect(page.getByText('목선 노출을 줄이기',{exact:true})).toBeVisible();
+ await page.screenshot({path:info.outputPath('report-personalized.png'),fullPage:true});
+ await page.getByRole('link',{name:'← 내 무료 결과',exact:true}).click();
+ await expect(page.getByText('선택한 특징 17개',{exact:true})).toBeVisible();
 });
 test('open-neck goal shows a real comparison card when no justified negative example exists',async({page},info)=>{
  await page.route('**/api/catalog/free-result',async route=>{
