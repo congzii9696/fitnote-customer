@@ -47,7 +47,7 @@
  .report-look-top{display:flex;justify-content:space-between;gap:.5rem;font-size:.62rem;color:#68745f}
  .report-look-top>span:first-child{font-size:.72rem;letter-spacing:.12em}
  .report-look svg{display:block;margin:.5rem auto;max-width:220px;height:210px;width:100%}
- .report-look figcaption b{font-size:.9rem;letter-spacing:-.025em;font-weight:650;display:block}
+ .report-look figcaption b{font-size:.9rem;letter-spacing:-.025em;font-weight:650;display:block;word-break:keep-all}
  .report-look figcaption p{font-size:.76rem;line-height:1.8;color:#6b7565;margin-top:.35rem}
  .report-takeaway{padding:1rem 1.2rem;margin-top:1.1rem;background:#f6f7f0;border-radius:.65rem;font-size:.82rem;color:#43583b;line-height:1.85}
  .report-takeaway span{font-size:1.2rem;margin-right:.35rem}
@@ -144,6 +144,7 @@
   .report-scope th:first-child{width:28%}
   .report-offer{grid-template-columns:1fr;gap:1.7rem;padding:1.5rem;margin:2.7rem 0;border-radius:1rem}
   .report-offer h2{font-size:1.9rem}.report-offer-card{padding:1.3rem}.report-offer-price{font-size:2.8rem}
+  .report-offer-card a{font-size:.8rem;padding:.8rem .75rem;word-break:keep-all}
   .report-mobile-offer{display:flex;position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:30;align-items:center;justify-content:space-between;gap:1rem;width:calc(100% - 24px);max-width:440px;padding:.7rem .85rem;border:1px solid #d5ddcc;border-radius:1rem;background:#fffffff5;box-shadow:0 5px 25px #203d3024}
   .report-mobile-offer>div{display:grid}.report-mobile-offer span{font-size:.57rem;color:#68765f}.report-mobile-offer b{font-size:1.15rem;line-height:1.5;font-weight:650;letter-spacing:-.03em}
   .report-mobile-offer a{font-size:.75rem;min-height:42px;padding:.65rem .85rem}
