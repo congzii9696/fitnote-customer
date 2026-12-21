@@ -11,7 +11,7 @@ test('report preview shows value, interactive examples and honest planned pricin
  await expect(page.getByRole('heading',{name:'옷이 만드는 허리선의 차이',exact:true})).toBeVisible();
  await page.getByRole('link',{name:/^리포트 구성·가격 보기/}).click();
  await expect(page).toHaveURL(/#report-offer$/);
- await expect(page.getByText('리포트 1회 예정 가격 · 코디 추천 총 3회 구성안',{exact:true})).toBeVisible();
+ await expect(page.getByText('리포트 1회 예정 가격 · 코디 추천 총 3회',{exact:true})).toBeVisible();
  await page.getByText('구매 전에 확인할 내용',{exact:true}).click();
  await expect(page.getByText(/실제 유료 리포트 생성·추천 목록·결제는 아직 제공하지 않아요/)).toBeVisible();
  await expect(page.getByRole('button',{name:/결제하기|구매하기/})).toHaveCount(0);
