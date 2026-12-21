@@ -1,0 +1,23 @@
+import {test,expect} from '@playwright/test';
+test('report preview shows value, interactive examples and honest planned pricing without requiring answers',async({page},info)=>{
+ const errors=[],calls=[];page.on('pageerror',error=>errors.push(error.message));
+ page.on('request',request=>{if(request.url().includes('/api/'))calls.push(request.url());});
+ await page.goto('/');
+ await page.getByRole('link',{name:/리포트 먼저 둘러보기/}).click();
+ await expect(page).toHaveURL(/\/report$/);
+ await expect(page.getByRole('heading',{name:/잘 어울린다는 말에/})).toBeVisible();
+ await expect(page.getByText('유료 리포트 출시 전 미리보기 · 현재 결제 없음',{exact:true})).toBeVisible();
+ await page.getByRole('radio',{name:'허리선',exact:true}).check();
+ await expect(page.getByRole('heading',{name:'옷이 만드는 허리선의 차이',exact:true})).toBeVisible();
+ await page.getByRole('link',{name:/^리포트 구성·가격 보기/}).click();
+ await expect(page).toHaveURL(/#report-offer$/);
+ await expect(page.getByText('리포트 1회 예정 가격 · 코디 추천 총 3회 구성안',{exact:true})).toBeVisible();
+ await page.getByText('구매 전에 확인할 내용',{exact:true}).click();
+ await expect(page.getByText(/실제 유료 리포트 생성·추천 목록·결제는 아직 제공하지 않아요/)).toBeVisible();
+ await expect(page.getByRole('button',{name:/결제하기|구매하기/})).toHaveCount(0);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+ expect(errors).toEqual([]);expect(calls).toEqual([]);
+ await page.screenshot({path:info.outputPath('report-preview.png'),fullPage:true});
+ await page.getByRole('link',{name:/무료로 내 스타일 기록하기/}).click();
+ await expect(page).toHaveURL(/\/check$/);
+});
